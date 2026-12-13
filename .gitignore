@@ -1,0 +1,14 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+*.tmp
+*.wav
+*.mp3
+*.webm
+*.log
+.pytest_cache/
+.vscode/

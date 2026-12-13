@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matchmaking Lab | What 8,378 Real Dates Taught Me</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600;8..144,700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- TOP NAVIGATION -->
+  <header class="site-nav band-dark">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">Matchmaking Lab</a>
+      <nav class="nav-links" aria-label="Page Sections">
+        <a href="#problem">The Problem</a>
+        <a href="#approach">Approach</a>
+        <a href="#results">Results</a>
+        <a href="#labs">Live Labs</a>
+        <a href="#limitations">Limitations</a>
+        <a href="#research">Reading List</a>
+        <a href="#appendix">CTO Appendix</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. HERO & OPTIONAL VIDEO SLOT -->
+    <section class="band band-dark hero-band">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Independent Student Experiment · 8,378 Real Speed Dates</p>
+          <h1>I analyzed 8,378 real dates to see why matchmaking breaks.</h1>
+          <p class="lead">
+            Most dating products rely on two shaky assumptions. First, that people actually pick what they wrote on their signup form. Second, that letting everyone chase the same popular profiles ends well. I tested both on real Columbia speed-dating scorecards, and neither held up.
+          </p>
+          <div class="hero-actions">
+            <a href="#labs" class="btn-monica-primary">Play with the live labs</a>
+            <a href="#appendix" class="btn-monica-ghost">Skip to CTO technical appendix</a>
+          </div>
+        </div>
+
+        <aside class="hero-aside" aria-label="1-minute visual explainer">
+          <div class="video-card">
+            <div class="video-card-head">
+              <span class="video-dot" aria-hidden="true"></span>
+              <div>
+                <h2 class="video-title">Watch the 1-minute visual explainer</h2>
+                <p class="video-sub">Narrated 1-minute walkthrough of the problem, algorithms, and findings from 8,378 real dates.</p>
+              </div>
+            </div>
+            <video
+              id="explainer-video"
+              controls
+              playsinline
+              preload="metadata"
+              poster="assets/explainer-poster.png"
+            >
+              <source src="assets/explainer.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. THE PROBLEM -->
+    <section id="problem" class="band band-cream">
+      <div class="container">
+        <div class="section-intro">
+          <p class="eyebrow eyebrow-dark">Why Matches Break</p>
+          <h2>Two quiet traps ruin almost every dating queue</h2>
+        </div>
+
+        <div class="two-col-narrative">
+          <article class="narrative-block">
+            <span class="num-marker">01</span>
+            <h3>What people say on paper rarely matches how they vote</h3>
+            <p>
+              Before meeting anyone, daters fill out a neat pre-date survey putting Intelligence and Warmth near the top of their priorities. It sounds thoughtful and rational on paper.
+            </p>
+            <p>
+              Put those same people across a table for four minutes, and their actual Yes votes follow snap physical spark, shared humor, and conversational energy. What they said upfront barely predicts what they actually chose.
+            </p>
+          </article>
+
+          <article class="narrative-block">
+            <span class="num-marker">02</span>
+            <h3>Everyone crowds the same corner of the school dance</h3>
+            <p>
+              Think about a high school dance where twenty people walk up to the same two popular classmates at once. Those two classmates can only dance with one person each. Everyone else gets turned down and walks away empty-handed.
+            </p>
+            <p>
+              Meanwhile, great mutual pairs are standing ten feet apart across the gym floor, never introduced because everybody spent their shot in the crowd. Modern swipe feeds recreate that exact attention traffic jam at scale.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WHAT I TESTED & THE APPROACH -->
+    <section id="approach" class="band band-ivory">
+      <div class="container approach-layout">
+        <div class="approach-left">
+          <p class="eyebrow eyebrow-dark">What I Tested</p>
+          <h2>No fake synthetic data. Just 551 real people and 21 rooms.</h2>
+          <p>
+            I didn't want to prove a point on toy profiles I invented myself. So I took the public Columbia Business School speed-dating records collected by Fisman, Iyengar, Kamenica, and Simonson across 21 separate evenings.
+          </p>
+            <p>
+              Every person filled out a 100-point preference survey before the event, went on four-minute dates, scored their partner on six traits, and secretly voted Yes or No afterward. Those confirmed mutual matches (where both people voted Yes) gave me a clean ground truth to test two Python experiments in <a href="https://github.com/Maneet-Bhuyan/matchmaking-lab" target="_blank" rel="noopener noreferrer" class="inline-link">the GitHub repository</a>.
+            </p>
+        </div>
+
+        <div class="approach-right">
+          <div class="method-card">
+            <h4>Experiment A checks words against votes</h4>
+            <p>
+              I compared each person's pre-date 100-point survey against a behavioral model predicting their real Yes or No votes from how they rated each date, plus individual trait checks for everyone with 10+ rated dates.
+            </p>
+          </div>
+          <div class="method-card">
+            <h4>Experiment B replays all 21 rooms</h4>
+            <p>
+              Using each dater's actual post-date liking scores, I simulated everyone pitching their single #1 choice at once (Winner-Take-All Top-1 Rush) and compared it against multi-round redirects and Game-Theory stable matching.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. THE RESULTS & WHAT THEY TRANSLATE TO -->
+    <section id="results" class="band band-dark">
+      <div class="container">
+        <div class="section-intro">
+          <p class="eyebrow">The Results</p>
+          <h2>Four takeaways that change how you build a dating queue</h2>
+        </div>
+
+        <div class="results-grid">
+          <article class="result-stat">
+            <div class="stat-figure" id="summary-align">26.6%</div>
+            <h3>Surveys miss 3 out of 4 people</h3>
+            <p id="summary-align-copy">
+              Only 93 of 350 daters voted on the #1 trait they ranked first on their pre-date survey. Learning from real behavior jumps decision prediction accuracy (measured on a 0.50-to-1.00 scale where 0.50 is a coin flip) from 0.762 to 0.824. Onboarding forms are a rough guess, not a blueprint.
+            </p>
+          </article>
+
+          <article class="result-stat">
+            <div class="stat-figure" id="summary-vibe">13×</div>
+            <h3>Live vibe crushes bio hobby tags</h3>
+            <p id="summary-vibe-copy">
+              Shared hobby lists show almost zero link to mutual matches (a tiny +0.031 correlation, barely above random noise). Feeling a shared conversational vibe during the date hits +0.401. Two profiles both listing hiking tells you very little compared to four minutes of real banter.
+            </p>
+          </article>
+
+          <article class="result-stat">
+            <div class="stat-figure" id="summary-radar">51.7%</div>
+            <h3>Nervous daters talk themselves out of real matches</h3>
+            <p id="summary-radar-copy">
+              People are terrible at reading whether someone likes them back (a weak +0.151 correlation, barely better than guessing). When daters liked a partner 7+ out of 10 yet still voted No, 600 out of 1,160 actually had a Yes waiting on the other side. A neutral go-between rescues dates fear would kill.
+            </p>
+          </article>
+
+          <article class="result-stat">
+            <div class="stat-figure" id="summary-market">49.2% → 2.7%</div>
+            <h3>Stable matching rescues half the room</h3>
+            <p id="summary-market-copy">
+              Winner-Take-All crowding leaves 271 of 551 daters empty-handed while the top woman per room absorbs 4.4 competing pitches. Game-Theory stable matching drops zero-match droughts to 2.7%, erases all 1,367 regret pairs, and yields +72.1% more confirmed mutual couples (68 to 117).
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE DEMOS -->
+    <section id="labs" class="band band-cream">
+      <div class="container">
+        <div class="section-intro">
+          <p class="eyebrow eyebrow-dark">Interactive Sandbox</p>
+          <h2>Explore the real 8,378-date data yourself</h2>
+          <p class="section-sub">
+            Switch between both labs below. Every bar, correlation, and 21-room simulation runs straight from the verified Columbia dataset.
+          </p>
+        </div>
+
+        <nav class="tab-nav" role="tablist" aria-label="Interactive Matchmaking Labs">
+          <button
+            id="tab-btn-psych"
+            class="tab-btn is-active"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-psych"
+            data-tab="psych"
+          >
+            <span class="tab-num">01</span>
+            <span class="tab-text">
+              <strong>Do People Know What They Want?</strong>
+              <small>8,378 real speed dates</small>
+            </span>
+          </button>
+
+          <button
+            id="tab-btn-market"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-market"
+            data-tab="market"
+          >
+            <span class="tab-num">02</span>
+            <span class="tab-text">
+              <strong>Why Do Half of Daters Get Zero Matches?</strong>
+              <small>21-room market replay</small>
+            </span>
+          </button>
+        </nav>
+
+        <!-- TAB 01 -->
+        <section id="panel-psych" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-psych">
+          <div class="kpi-grid kpi-grid-3">
+            <article class="kpi-card">
+              <div class="kpi-label">Survey vs. Reality Match</div>
+              <div class="kpi-value" id="t1-kpi-align">26.6%</div>
+              <p class="kpi-detail" id="t1-kpi-align-sub">
+                93 of 350 daters voted on the #1 trait they chose on paper.
+              </p>
+            </article>
+            <div class="kpi-card">
+              <div class="kpi-label">
+                Prediction Accuracy
+                <button
+                  type="button"
+                  class="info-tip"
+                  aria-label="What does prediction accuracy mean?"
+                  data-tooltip="Scored with ROC-AUC from 0.50 (random coin flip) to 1.00 (perfect prediction). Learning from real behavior beats pre-date surveys by +0.062."
+                >?</button>
+              </div>
+              <div class="kpi-value" id="t1-kpi-auc">0.762 → 0.824</div>
+              <p class="kpi-detail">
+                Accuracy score (0.50 = coin flip, 1.00 = perfect) predicting Yes votes from behavior instead of surveys.
+              </p>
+            </div>
+            <article class="kpi-card">
+              <div class="kpi-label">The Real Big Three</div>
+              <div class="kpi-value" id="t1-kpi-big3">98.3%</div>
+              <p class="kpi-detail">
+                Positive decision weight carried by Physical Spark, Shared Vibe, and Fun combined.
+              </p>
+            </article>
+          </div>
+
+          <section class="lab-card explorer-card" aria-labelledby="explorer-heading">
+            <div class="card-header">
+              <div>
+                <span class="section-tag">Live Cohort &amp; Individual Explorer</span>
+                <h3 id="explorer-heading">What They Said vs. What They Chose</h3>
+                <p class="card-subtitle">
+                  Pick All Daters, Women, Men, or inspect any of the 14 real anonymized daters to see how their upfront 100-point survey compares with what actually moved their Yes votes.
+                </p>
+              </div>
+              <div class="legend-inline" aria-label="Chart Legend">
+                <span class="legend-item"><span class="swatch swatch-stated"></span> Pre-Date Survey</span>
+                <span class="legend-item"><span class="swatch swatch-revealed"></span> Actual "Yes" Driver</span>
+              </div>
+            </div>
+
+            <div class="controls-bar">
+              <div class="segmented" role="group" aria-label="Filter by gender cohort">
+                <button type="button" class="seg-btn is-active" data-cohort="all">All Daters</button>
+                <button type="button" class="seg-btn" data-cohort="women">Women</button>
+                <button type="button" class="seg-btn" data-cohort="men">Men</button>
+              </div>
+
+              <div class="participant-controls">
+                <label for="participant-select" class="sr-only">Inspect a real anonymized dater</label>
+                <select id="participant-select" class="select-input">
+                  <option value="">Inspect a real anonymized dater (14 profiles)...</option>
+                </select>
+                <button type="button" id="random-dater-btn" class="btn-secondary">Shuffle Dater</button>
+              </div>
+            </div>
+
+            <aside class="callout-box" aria-label="Why Physical Spark is 48.3%">
+              <span class="section-tag tag-amber">Context Before You Read the Bars</span>
+              <h4>Why is Physical Spark 48.3%?</h4>
+              <p>
+                These were 4-minute <em>face-to-face</em> dates where people sat across a table and saw each other immediately, so visual first impressions hijacked the room. Even in that visual setting, <strong>Shared Vibe (26.0%) and Fun (24.0%) drove 50% of the real decision</strong>. That's a strong case for <strong>voice-first or conversation-first</strong> introductions, where humor and chemistry can register before snap looks take over.
+              </p>
+            </aside>
+
+            <div id="psych-bars" class="trait-chart" aria-live="polite"></div>
+
+            <div class="chart-guide">
+              <p><strong>How to read it:</strong> Grey bars show what daters asked for on their pre-date survey. Amber bars show what actually drove their Yes votes across 8,378 dates.</p>
+              <p><strong>What we learn from it:</strong> Daters claim Intelligence and Warmth drive almost 40% of their choice, yet live spark, shared vibe, and fun carry 98.3% of the real positive weight.</p>
+            </div>
+
+            <div id="psych-takeaway" class="takeaway-banner"></div>
+          </section>
+
+          <section class="lab-card method-explainer" aria-label="How the Data and Method Work">
+            <span class="section-tag tag-slate">How the Data &amp; Method Work</span>
+            <h3>Plain-English guide to the numbers above</h3>
+            <div class="explainer-grid">
+              <div class="explainer-col">
+                <h4>What is the Pre-Date Survey?</h4>
+                <p>
+                  Before meeting anyone, Columbia researchers gave each person 100 points to split across 6 traits (looks, intelligence, sincerity, fun, ambition, and shared interests).
+                </p>
+              </div>
+              <div class="explainer-col">
+                <h4>What is the Actual "Yes" Driver (Behavioral Data)?</h4>
+                <p>
+                  After each 4-minute date, people rated their partner on those same 6 traits and voted Yes or No. I used logistic regression to reverse-engineer which traits <em>actually</em> predicted a Yes vote.
+                </p>
+              </div>
+              <div class="explainer-col">
+                <h4>Why this method?</h4>
+                <p>
+                  Surveys capture who people <em>think</em> they should want on paper. Behavioral regression captures how they actually act in the room.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <div class="insight-grid">
+            <article class="lab-card insight-card">
+              <div class="insight-head">
+                <span class="section-tag tag-olive">Finding A · Beyond Bio Tags</span>
+                <span class="badge badge-olive" id="hobby-multiplier">~13× stronger</span>
+              </div>
+              <h3>The Shared-Hobbies Myth</h3>
+              <p class="insight-copy">
+                I expected shared hobbies to matter a lot more. In practice, overlapping bio interests show virtually no link to mutual matches (a tiny +0.031 correlation, close to zero), while live conversational vibe predicts Yes votes 13× better.
+              </p>
+              <div class="mini-compare" id="hobby-compare"></div>
+              <p class="insight-foot">
+                Matching people on static tags like hiking or coffee tells you very little. Four minutes of real conversation tells you almost everything.
+              </p>
+            </article>
+
+            <article class="lab-card insight-card">
+              <div class="insight-head">
+                <span class="section-tag tag-amber">Finding B · Fear of Rejection</span>
+                <span class="badge badge-amber" id="radar-pct">51.7% missed</span>
+              </div>
+              <h3>The Rejection Radar Blindspot</h3>
+              <p class="insight-copy">
+                Daters are bad at reading whether someone likes them back (a weak +0.15 correlation, barely better than guessing). Whenever someone liked a partner 7+/10 yet voted No out of doubt, over half actually had a Yes waiting.
+              </p>
+              <div class="radar-visual" id="radar-visual"></div>
+              <p class="insight-foot">
+                Two nervous humans will often reject each other just to avoid getting burned. A trusted go-between turns hesitant No votes into real dates.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- TAB 02 -->
+        <section id="panel-market" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-market" hidden>
+          <section class="lab-card replay-controls-card">
+            <div class="replay-top">
+              <div>
+                <span class="section-tag">21-Room Columbia Replay · 551 Real Daters</span>
+                <h3>Slide from Winner-Take-All Crowding to Stable Matching</h3>
+                <p class="card-subtitle">
+                  Move the slider from left to right to watch what happens across all 21 real rooms when rejected pitches smoothly redirect from crowded #1 profiles to mutual #2 and #3 fits.
+                </p>
+              </div>
+              <button type="button" id="toggle-greedy-gs-btn" class="btn-primary">
+                Jump to Stable Match
+              </button>
+            </div>
+
+            <div class="slider-panel">
+              <div class="stage-buttons" role="group" aria-label="Matching Mechanism Stage">
+                <button type="button" class="stage-btn is-active" data-stage-idx="0">1. Winner-Take-All (Top-1 Rush)</button>
+                <button type="button" class="stage-btn" data-stage-idx="1">2. 2-Round Redirect</button>
+                <button type="button" class="stage-btn" data-stage-idx="2">3. 3-Round Redirect</button>
+                <button type="button" class="stage-btn" data-stage-idx="3">4. Game-Theory Stable Match</button>
+              </div>
+
+              <div class="slider-row">
+                <input
+                  type="range"
+                  id="stage-slider"
+                  min="0"
+                  max="3"
+                  step="1"
+                  value="0"
+                  aria-label="Select matchmaking mechanism stage"
+                />
+                <div class="room-select-wrap">
+                  <label for="room-select">Room Scope:</label>
+                  <select id="room-select" class="select-input">
+                    <option value="all">All 21 Columbia Rooms (551 Daters)</option>
+                  </select>
+                </div>
+              </div>
+
+              <p id="stage-description" class="stage-desc"></p>
+            </div>
+          </section>
+
+          <div class="kpi-grid kpi-grid-4">
+            <article class="kpi-card">
+              <div class="kpi-label">Left Empty-Handed</div>
+              <div class="kpi-value" id="t2-kpi-zero">49.2%</div>
+              <p class="kpi-detail" id="t2-kpi-zero-sub">271 of 551 daters get 0 matches</p>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-label">
+                Regret Pairs
+                <button
+                  type="button"
+                  class="info-tip"
+                  aria-label="What is a regret pair?"
+                  data-tooltip="Two people who didn't get paired even though both preferred each other over their assigned outcome. Game-Theory stable matching guarantees zero regret pairs."
+                >?</button>
+              </div>
+              <div class="kpi-value" id="t2-kpi-regret">1,367</div>
+              <p class="kpi-detail" id="t2-kpi-regret-sub">Pairs who would both swap to each other</p>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-label">Verified Real Mutual Dates</div>
+              <div class="kpi-value" id="t2-kpi-mutual">68</div>
+              <p class="kpi-detail" id="t2-kpi-mutual-sub">Confirmed Columbia mutual Yeses captured</p>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-label">Peak Pile-Up on #1 Profile</div>
+              <div class="kpi-value" id="t2-kpi-peak">4.4×</div>
+              <p class="kpi-detail" id="t2-kpi-peak-sub">Average competing pitches per room</p>
+            </article>
+          </div>
+
+          <div class="market-charts-grid">
+            <section class="lab-card chart-card">
+              <div class="card-header-compact">
+                <span class="section-tag">Attention Distribution</span>
+                <h3 id="pileup-title">From Attention Traffic Jams to Balanced Matching</h3>
+                <p class="card-subtitle" id="pileup-sub">
+                  Dashed outline shows Winner-Take-All crowding. Solid bars show active demand and slots under the selected stage.
+                </p>
+              </div>
+              <div id="pileup-chart" class="svg-chart-wrap"></div>
+              <div class="chart-guide">
+                <p><strong>How to read it:</strong> Profiles are ranked left-to-right from most popular (#1) to least (#10). Dashed outlines show initial Top-1 Rush pitches; solid bars show matched slots at your selected step.</p>
+                <p><strong>What we learn from it:</strong> Top-1 Rush dumps 4.4 competing pitches onto a single person while starving ranks #6 to #10. Redirecting offers spreads real matches across the whole room.</p>
+              </div>
+            </section>
+
+            <section class="lab-card chart-card">
+              <div class="card-header-compact">
+                <span class="section-tag">Room-by-Room Impact</span>
+                <h3>Empty-Handed Rate Across All 21 Rooms</h3>
+                <p class="card-subtitle">
+                  Faint bars show Winner-Take-All droughts. Solid bars show the active stage. Click any room bar to inspect that room alone.
+                </p>
+              </div>
+              <div id="rooms-chart" class="svg-chart-wrap"></div>
+              <div class="chart-guide">
+                <p><strong>How to read it:</strong> Each column is one of the 21 Columbia evenings, measuring the share of daters who walked away with zero matches.</p>
+                <p><strong>What we learn from it:</strong> Every single room suffers 35% to 65% empty-handed rates under Top-1 Rush, and every single room drops near 0% under Stable Match.</p>
+              </div>
+            </section>
+          </div>
+
+          <section class="lab-card method-explainer" aria-label="What Is Game-Theory Stable Matching?">
+            <span class="section-tag tag-olive">What Is Game-Theory Stable Matching?</span>
+            <h3>Why two-sided markets need traffic rules</h3>
+            <div class="explainer-grid">
+              <div class="explainer-col">
+                <h4>What is it?</h4>
+                <p>
+                  It uses the <strong>Gale-Shapley algorithm</strong>, a foundational <strong>Game Theory</strong> method (winner of the 2012 Nobel Prize in Economics) built specifically for two-sided matching markets.
+                </p>
+              </div>
+              <div class="explainer-col">
+                <h4>How I used it here</h4>
+                <p>
+                  Instead of letting 5 people crowd the same #1 profile and leave 4 empty-handed (Winner-Take-All), rejected offers automatically redirect down each person's preference list to their #2 or #3 mutual fit until <strong>zero regret pairs</strong> remain.
+                </p>
+              </div>
+              <div class="explainer-col">
+                <h4>Why this method?</h4>
+                <p>
+                  One-sided algorithms like Netflix can recommend the same movie to a million people. Dating is two-sided with limited attention, and Game Theory prevents crowding and match droughts.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="lab-card overload-card">
+            <div class="overload-head">
+              <div>
+                <span class="section-tag tag-slate">Supporting Finding · Choice Overload</span>
+                <h3>Smaller Rooms Convert 27% Better Than Crowded Ones</h3>
+                <p class="card-subtitle">
+                  Bigger queues don't make people happier. They wear people out. Small rooms (10 or fewer dates) hit a <strong>20.2%</strong> mutual match rate, while 16+ date rooms drop to <strong>15.9%</strong>.
+                </p>
+              </div>
+              <div class="segmented" role="group" aria-label="Choice Overload View">
+                <button type="button" class="seg-btn overload-btn is-active" data-overload="room">By Room Size</button>
+                <button type="button" class="seg-btn overload-btn" data-overload="order">By Evening Fatigue</button>
+              </div>
+            </div>
+
+            <div class="overload-body">
+              <div>
+                <div id="overload-chart" class="svg-chart-wrap"></div>
+                <div class="chart-guide">
+                  <p><strong>How to read it:</strong> Grey bars show how often daters voted Yes; amber bars show confirmed mutual couples where both people voted Yes.</p>
+                  <p><strong>What we learn from it:</strong> Smaller rooms (10 or fewer dates) convert at 20.2% while big 16+ rooms fall to 15.9%, and fatigue lowers Yes votes after date #10.</p>
+                </div>
+              </div>
+              <div id="overload-summary" class="overload-summary"></div>
+            </div>
+          </section>
+        </section>
+      </div>
+    </section>
+
+    <!-- 6. HONEST LIMITATIONS -->
+    <section id="limitations" class="band band-ivory">
+      <div class="container">
+        <div class="section-intro">
+          <p class="eyebrow eyebrow-dark">Sanity Check</p>
+          <h2>Four honest limitations of this dataset</h2>
+          <p class="section-sub">
+            Speed-dating records from 20 years ago aren't a crystal ball for every modern app. Here is where the analogy stretches thin.
+          </p>
+        </div>
+
+        <div class="limitations-grid">
+          <article class="limitation-item">
+            <h4>2004 US grad students aren't every modern city</h4>
+            <p>
+              All 551 participants were Columbia graduate and professional students between 2002 and 2004. Cultural norms, age distributions, and dating expectations look different in 2026 urban pools.
+            </p>
+          </article>
+
+          <article class="limitation-item">
+            <h4>Four minutes in person isn't voice or async chat</h4>
+            <p>
+              These daters sat across a table and saw each other immediately, which explains why Physical Spark carried 48.3% of the regression weight. Audio-first or text-first introductions shift how quickly personality registers before looks take over.
+            </p>
+          </article>
+
+          <article class="limitation-item">
+            <h4>Static one-night rooms aren't live rolling signups</h4>
+            <p>
+              Classic Gale-Shapley assumes everyone is in the room at once with complete preference lists. Live consumer apps receive new signups every hour, so production matchers approximate this via scheduled batches or real-time queue caps.
+            </p>
+          </article>
+
+          <article class="limitation-item">
+            <h4>A second-date Yes isn't a lasting relationship</h4>
+            <p>
+              Columbia tracked mutual matches at the end of the night and short follow-up calls, not six-month relationship happiness. Traits people overlook in four minutes, like kindness or life ambition, likely weigh much more once real dating starts.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PRIOR RESEARCH & READING LIST -->
+    <section id="research" class="band band-cream">
+      <div class="container">
+        <div class="section-intro">
+          <p class="eyebrow eyebrow-dark">Prior Research &amp; Reading List</p>
+          <h2>The studies and papers behind this experiment</h2>
+          <p class="section-sub">
+            Five classic foundational sources plus six newer matching-market and preference-learning papers that shaped how I framed these tests.
+          </p>
+        </div>
+
+        <div class="table-scroll">
+          <table class="reading-table">
+            <thead>
+              <tr>
+                <th>Paper / Source</th>
+                <th>Venue &amp; Year</th>
+                <th>Plain-English Takeaway</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <a href="https://doi.org/10.1162/qjec.2006.121.2.673" target="_blank" rel="noopener noreferrer">Gender Differences in Mate Selection</a>
+                  <span class="authors">Fisman, Iyengar, Kamenica &amp; Simonson · <a href="https://www.kaggle.com/datasets/annavictoria/speed-dating-experiment" target="_blank" rel="noopener noreferrer">Dataset</a></span>
+                </td>
+                <td class="mono-cell">QJE · 2006</td>
+                <td>Original Columbia speed-dating experiment (8,378 dates) documenting gender differences in partner selection and showing larger session sizes make daters less likely to match.</td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="https://www.jstor.org/stable/2312726" target="_blank" rel="noopener noreferrer">College Admissions and the Stability of Marriage</a>
+                  <span class="authors">Gale &amp; Shapley · <a href="https://www.nobelprize.org/prizes/economic-sciences/2012/summary/" target="_blank" rel="noopener noreferrer">2012 Nobel Summary</a></span>
+                </td>
+                <td class="mono-cell">AMM · 1962</td>
+                <td>Introduced the deferred acceptance algorithm, proving a stable pairing with zero regret pairs always exists; Shapley and Roth later won the 2012 Economics Nobel for stable matching and market design.</td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="https://doi.org/10.1037/0022-3514.94.2.245" target="_blank" rel="noopener noreferrer">Sex Differences in Mate Preferences Revisited</a>
+                  <span class="authors">Eastwick &amp; Finkel</span>
+                </td>
+                <td class="mono-cell">JPSP · 2008</td>
+                <td>Speed-dating study showing what people claim they want in a partner beforehand barely predicts who they feel drawn to face-to-face.</td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="https://doi.org/10.1037/0022-3514.79.6.995" target="_blank" rel="noopener noreferrer">When Choice is Demotivating</a>
+                  <span class="authors">Iyengar &amp; Lepper</span>
+                </td>
+                <td class="mono-cell">JPSP · 2000</td>
+                <td>Classic "jam study" showing shoppers shown 24 options were far less likely to buy than those shown 6, documenting choice overload.</td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="https://techcrunch.com/2018/07/11/hinge-employs-new-algorithm-to-find-your-most-compatible-match/" target="_blank" rel="noopener noreferrer">Hinge Rolls Out "Most Compatible" via Gale-Shapley</a>
+                  <span class="authors">TechCrunch Product Case Study</span>
+                </td>
+                <td class="mono-cell">Industry · 2018</td>
+                <td>Consumer dating rollout using the Gale-Shapley algorithm to recommend one daily mutual best-fit match instead of showing everyone the same popular profiles.</td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="https://arxiv.org/abs/1501.06247" target="_blank" rel="noopener noreferrer">Reciprocal Recommendation System for Online Dating</a>
+                  <span class="authors">Xia, Liu, Sun &amp; Chen</span>
+                </td>
+                <td class="mono-cell">IEEE/ACM · 2015</td>
+                <td>Separates interest similarity (who you message) from attractiveness similarity (who messages you) on a Chinese dating site, showing collaborative filtering outperforms content-based matching in precision and recall.</td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="https://arxiv.org/abs/2308.02584" target="_blank" rel="noopener noreferrer">The Dating Heuristic: A Provably Strong Matching Algorithm for Dating Platforms</a>
+                  <span class="authors">Rios &amp; Torrico</span>
+                </td>
+                <td class="mono-cell">arXiv · 2023/2026</td>
+                <td>Proposes the Integral Dating Heuristic (with a formal 1 - 1/e guarantee) for picking curated profile subsets over time on a major U.S. dating app, accounting for how past outcomes shape future liking.</td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="https://doi.org/10.1145/3640457.3688130" target="_blank" rel="noopener noreferrer">Fair Reciprocal Recommendation in Matching Markets</a>
+                  <span class="authors">Tomita &amp; Yokoyama</span>
+                </td>
+                <td class="mono-cell">ACM RecSys · 2024</td>
+                <td>Defines envy-freeness for matching opportunities in two-sided markets and uses the Nash social welfare function to balance expected mutual matches with fair exposure on both sides.</td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="https://arxiv.org/abs/2510.12015" target="_blank" rel="noopener noreferrer">Asking Clarifying Questions for Preference Elicitation With LLMs</a>
+                  <span class="authors">Montazeralghaem, Tennenholtz, Boutilier &amp; Meshi</span>
+                </td>
+                <td class="mono-cell">GENNEXT@SIGIR · 2025</td>
+                <td>Uses a two-stage, diffusion-inspired training process to teach LLMs how to ask sequential clarifying ("funnel") questions that uncover preferences when user history is limited.</td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="https://arxiv.org/abs/2602.15752" target="_blank" rel="noopener noreferrer">Beyond Match Maximization and Fairness: Retention-Optimized Two-Sided Matching</a>
+                  <span class="authors">Kishimoto, Takehi, Tanaka, Nomura, Togashi, Tomita &amp; Saito</span>
+                </td>
+                <td class="mono-cell">ICLR · 2026</td>
+                <td>Shows maximizing matches or equalizing exposure alone leaves retention to luck; introduces MRet, which learns personalized retention curves to allocate matches where they lift user retention most.</td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="https://doi.org/10.1145/3817122.3872779" target="_blank" rel="noopener noreferrer">Does Eliciting Preferences Personalize? Stated vs. Revealed LLM Attribute Priorities</a>
+                  <span class="authors">Florian A. D. Burnat</span>
+                </td>
+                <td class="mono-cell">ACM IUI · 2027 (arXiv 2026)</td>
+                <td>Evaluated 1,330 users rating 8,011 LLM chats and found weak agreement (0.22 rank correlation) between stated survey priorities and rating behavior, with neither stated preferences nor sparse past ratings (median 6 chats) beating a population default.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TECHNICAL APPENDIX (FOR THE CTO) -->
+    <section id="appendix" class="band band-ivory">
+      <div class="container">
+        <div class="section-intro">
+          <p class="eyebrow eyebrow-dark">Technical Appendix (For the CTO)</p>
+          <h2>Pipeline architecture, model diagnostics, and wave-by-wave logs</h2>
+          <p class="section-sub">
+            Everything below comes straight from <a href="https://github.com/Maneet-Bhuyan/matchmaking-lab/blob/main/src/run_experiments.py" target="_blank" rel="noopener noreferrer" class="inline-link"><code>src/run_experiments.py</code></a> (built with <code>pandas</code>, <code>numpy</code>, <code>scikit-learn</code>, and <code>scipy</code>) with zero hand-tuned overrides.
+          </p>
+        </div>
+
+        <!-- A. Pipeline Diagram SVG -->
+        <section class="lab-card appendix-block">
+          <span class="section-tag">System Architecture</span>
+          <h3>End-to-End Experiment &amp; Simulation Pipeline</h3>
+          <p class="card-subtitle">
+            Deterministic single-script batch pipeline exporting static JSON so the interactive page deploys serverless on GitHub Pages.
+          </p>
+          <div class="svg-chart-wrap pipeline-wrap">
+            <svg viewBox="0 0 960 230" role="img" aria-label="Python data processing and matching simulation pipeline diagram">
+              <!-- Input box -->
+              <rect x="14" y="68" width="185" height="92" rx="10" fill="#212622" stroke="#343D35" stroke-width="1.5" />
+              <text x="106" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="#EA9010">speed_dating_data.csv</text>
+              <text x="106" y="119" text-anchor="middle" font-size="11.5" fill="#FEF5E4">8,378 real interactions</text>
+              <text x="106" y="137" text-anchor="middle" font-size="11.5" fill="#B5BCB6">551 daters · 21 waves</text>
+
+              <!-- Split arrows -->
+              <path d="M199 100 L252 60" stroke="#657068" stroke-width="2" fill="none" />
+              <path d="M199 128 L252 168" stroke="#657068" stroke-width="2" fill="none" />
+
+              <!-- Upper Path: Tab 1 -->
+              <rect x="252" y="16" width="415" height="86" rx="10" fill="#FEF5E4" stroke="#D7CEBD" stroke-width="1.5" />
+              <text x="270" y="40" font-size="12.5" font-weight="700" fill="#212622">Branch A · Preference Learning (Tab 01)</text>
+              <text x="270" y="60" font-size="11.5" fill="#464D47">Standardized logistic regression predicting Yes votes across 6 traits</text>
+              <text x="270" y="78" font-size="11.5" fill="#464D47">5-fold out-of-sample check (0.821) + individual correlations (350 daters)</text>
+
+              <!-- Lower Path: Tab 2 -->
+              <rect x="252" y="126" width="415" height="86" rx="10" fill="#FEF5E4" stroke="#D7CEBD" stroke-width="1.5" />
+              <text x="270" y="150" font-size="12.5" font-weight="700" fill="#212622">Branch B · 21-Wave Market Replay (Tab 02)</text>
+              <text x="270" y="170" font-size="11.5" fill="#464D47">Strict partner ranks built from post-date liking + tie-breakers</text>
+              <text x="270" y="188" font-size="11.5" fill="#464D47">Deferred acceptance (1, 2, 3, full rounds) + regret-pair audit</text>
+
+              <!-- Merge arrows -->
+              <path d="M667 59 L720 102" stroke="#657068" stroke-width="2" fill="none" />
+              <path d="M667 169 L720 126" stroke="#657068" stroke-width="2" fill="none" />
+
+              <!-- Output box -->
+              <rect x="720" y="64" width="224" height="100" rx="10" fill="#FFFFFF" stroke="#EA9010" stroke-width="2" />
+              <text x="832" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="#212622">results.json + results.js</text>
+              <text x="832" y="116" text-anchor="middle" font-size="11.5" fill="#464D47">Zero-build static payload</text>
+              <text x="832" y="134" text-anchor="middle" font-size="11.5" fill="#464D47">GitHub Pages + offline ready</text>
+              <text x="832" y="151" text-anchor="middle" font-size="11" fill="#B96F08">Verified: 0 console errors</text>
+            </svg>
+          </div>
+          <div class="chart-guide">
+            <p><strong>How to read it:</strong> Raw speed-dating scorecards flow left-to-right through two parallel Python branches and serialize into static JSON consumed directly by this browser page.</p>
+            <p><strong>What we learn from it:</strong> Every headline metric and chart on this page is reproducible from one standalone script with zero backend runtime or manual overrides.</p>
+          </div>
+        </section>
+
+        <!-- B. CTO Chart 1 + AUC Table -->
+        <div class="cto-grid">
+          <section class="lab-card appendix-block">
+            <span class="section-tag">Regression Diagnostics</span>
+            <h3>Standardized Logistic Regression Weights</h3>
+            <p class="card-subtitle">
+              Positive bars push a dater toward saying Yes; negative bars show traits that turn slightly negative once Physical Spark, Shared Vibe, and Fun are accounted for together.
+            </p>
+            <div id="cto-weights-chart" class="svg-chart-wrap"></div>
+            <div class="chart-guide">
+              <p><strong>How to read it:</strong> Each bar shows how strongly a 1-standard-deviation bump in that trait shifts the log-odds of a Yes vote while holding the other five traits constant.</p>
+              <p><strong>What we learn from it:</strong> Warmth/Sincerity (-0.188) and Ambition (-0.297) carry negative partial weights once Spark (+1.054), Shared Vibe (+0.566), and Fun (+0.523) are controlled.</p>
+            </div>
+          </section>
+
+          <section class="lab-card appendix-block">
+            <span class="section-tag">Model Validation</span>
+            <h3>Prediction Accuracy &amp; Out-of-Sample Check</h3>
+            <p class="card-subtitle">
+              Accuracy is scored with ROC-AUC (0.50 is a random coin flip, 1.00 is perfect). Five-fold cross-validation tests the model on five unseen slices of daters to confirm it isn't overfitting.
+            </p>
+            <div id="cto-auc-table" class="table-scroll"></div>
+            <div class="chart-guide">
+              <p><strong>How to read it:</strong> Compare the Pre-Date Survey score against the Behavioral Model score and the 5-Fold Unseen Check across All Daters, Women, and Men.</p>
+              <p><strong>What we learn from it:</strong> Behavioral weights beat upfront surveys for both genders, and the tiny gap between 0.824 and 0.821 shows the pattern generalizes cleanly.</p>
+            </div>
+            <div class="repro-box">
+              <p><strong>Reproduce locally in two commands:</strong></p>
+              <pre><code>python src/run_experiments.py
+python -m http.server 8000 --directory docs</code></pre>
+              <p class="repro-note">
+                Tie-break note: Using Columbia's column order (<code>attr, sinc, intel, fun, amb, shar</code>) when survey ties occur yields <code>93/350 (26.6%)</code>; market preferences fill rare missing sub-scores with neutral <code>5.0</code> and break ties deterministically by participant ID.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <!-- C. CTO Chart 2: All 21 Waves -->
+        <section class="lab-card appendix-block">
+          <span class="section-tag">Wave-Level Audit</span>
+          <h3>All 21 Columbia Waves: Confirmed Mutual Couples Found</h3>
+          <p class="card-subtitle">
+            Room-by-room count of confirmed mutual couples (where both people actually voted Yes in real life) captured under Winner-Take-All Top-1 Rush vs. Game-Theory Stable Match.
+          </p>
+          <div id="cto-waves-chart" class="svg-chart-wrap"></div>
+          <div class="chart-guide">
+            <p><strong>How to read it:</strong> Each pair of bars is one Columbia evening (Waves 1 through 21). Clay bars show couples captured by Top-1 Rush; olive bars show couples captured by Stable Match.</p>
+            <p><strong>What we learn from it:</strong> In almost every single room, big or small, Game-Theory Stable Match finds more real mutual couples than Top-1 Rush, proving the +72.1% jump (68 to 117 couples) isn't a fluke from one lucky room.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- MONICA-STYLE DARK FOOTER WITH ATTRIBUTION -->
+  <footer class="band-dark site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">Matchmaking Lab</p>
+        <p class="footer-note">
+          Independent student experiment on the public Columbia University Speed Dating dataset (n = 8,378 dates).
+          <a href="https://github.com/Maneet-Bhuyan/matchmaking-lab" target="_blank" rel="noopener noreferrer">View source &amp; Python pipeline on GitHub</a>
+        </p>
+      </div>
+      <p class="footer-credit">
+        Visual design system inspired by <a href="https://styleshout.com/free-templates/monica/" target="_blank" rel="noopener noreferrer">Monica by StyleShout</a>.
+      </p>
+    </div>
+  </footer>
+
+  <script src="data/results.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

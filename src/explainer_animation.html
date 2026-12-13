@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, initial-scale=1.0" />
+  <title>Matchmaking Lab — 1080p Visual Explainer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600;8..144,700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #161A17;
+      --surface: #212622;
+      --cream: #FEF5E4;
+      --cream-muted: rgba(254, 245, 228, 0.78);
+      --cream-faint: rgba(254, 245, 228, 0.45);
+      --amber: #EA9010;
+      --amber-soft: rgba(234, 144, 16, 0.17);
+      --olive: #52B788;
+      --olive-soft: rgba(82, 183, 136, 0.17);
+      --clay: #E06D53;
+      --clay-soft: rgba(224, 109, 83, 0.2);
+      --grey: #8C968F;
+      --border: rgba(254, 245, 228, 0.18);
+      --serif: "DM Serif Display", Georgia, serif;
+      --sans: "Roboto Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: Consolas, "SFMono-Regular", Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--cream);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      padding: 52px 84px 68px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(circle at 82% 16%, rgba(234, 144, 16, 0.08), transparent 48%),
+        linear-gradient(180deg, #1A1F1B 0%, #131714 100%);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+      z-index: 5;
+    }
+
+    .brand {
+      font-family: var(--mono);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    .chapter-tag {
+      font-family: var(--mono);
+      font-size: 19px;
+      color: var(--cream-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .scenes {
+      position: relative;
+      flex: 1;
+      margin: 28px 0 24px;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .scene.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    /* Chapter 1 */
+    .ch1-title-wrap {
+      max-width: 1460px;
+    }
+
+    .ch1-kicker {
+      font-family: var(--mono);
+      font-size: 21px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin: 0 0 20px;
+    }
+
+    .ch1-title {
+      font-size: 104px;
+      color: var(--cream);
+      margin-bottom: 22px;
+    }
+
+    .ch1-sub {
+      font-size: 34px;
+      color: var(--cream-muted);
+      margin: 0;
+    }
+
+    .ch1-questions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      margin-top: 48px;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--amber);
+      border-radius: 16px;
+      padding: 36px 40px;
+      opacity: 0;
+      transform: translateY(22px);
+    }
+
+    .q-num {
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--amber);
+      margin-bottom: 12px;
+      display: block;
+      letter-spacing: 0.08em;
+    }
+
+    .q-card h3 {
+      font-size: 46px;
+      margin-bottom: 14px;
+    }
+
+    .q-card p {
+      margin: 0;
+      font-size: 25px;
+      color: var(--cream-muted);
+      line-height: 1.45;
+    }
+
+    /* Chapter 2 */
+    .ch2-layout {
+      display: grid;
+      grid-template-columns: 1.28fr 0.92fr;
+      gap: 54px;
+      align-items: center;
+      height: 100%;
+    }
+
+    .ch2-head h2 {
+      font-size: 56px;
+      margin-bottom: 14px;
+    }
+
+    .ch2-legend {
+      display: flex;
+      gap: 32px;
+      font-size: 22px;
+      color: var(--cream-muted);
+      margin-bottom: 30px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      margin-right: 10px;
+      vertical-align: middle;
+    }
+
+    .bars-wrap {
+      display: grid;
+      gap: 22px;
+    }
+
+    .bar-item {
+      display: grid;
+      grid-template-columns: 240px 1fr 104px;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .bar-label {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    .bar-track {
+      height: 32px;
+      background: var(--surface);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(254, 245, 228, 0.12);
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      width: 0%;
+    }
+
+    .bar-val {
+      font-family: var(--mono);
+      font-size: 24px;
+      font-weight: 700;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ch2-cards {
+      display: grid;
+      gap: 20px;
+    }
+
+    .stat-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      opacity: 0;
+      transform: translateX(22px);
+    }
+
+    .stat-tile .big {
+      font-family: var(--serif);
+      font-size: 62px;
+      line-height: 1.04;
+      color: var(--amber);
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-tile .title {
+      font-size: 23px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .stat-tile .desc {
+      font-size: 20px;
+      color: var(--cream-muted);
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .voice-callout {
+      background: var(--amber-soft);
+      border: 1px solid rgba(234, 144, 16, 0.5);
+      border-left: 6px solid var(--amber);
+      border-radius: 12px;
+      padding: 20px 24px;
+      font-size: 22px;
+      line-height: 1.45;
+      color: var(--cream);
+      opacity: 0;
+    }
+
+    /* Chapter 3 */
+    .ch3-layout {
+      display: grid;
+      grid-template-columns: 1.24fr 0.96fr;
+      gap: 50px;
+      align-items: center;
+      height: 100%;
+    }
+
+    .ch3-graph-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 30px 34px 22px;
+      height: 740px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 9px 16px;
+      border-radius: 8px;
+      width: fit-content;
+    }
+
+    .ch3-subnote {
+      font-family: var(--mono);
+      font-size: 19px;
+      color: var(--cream-muted);
+    }
+
+    .ch3-metrics {
+      display: grid;
+      gap: 24px;
+    }
+
+    .ch3-head h2 {
+      font-size: 56px;
+      margin-bottom: 12px;
+    }
+
+    .ch3-head p {
+      margin: 0;
+      font-size: 24px;
+      color: var(--cream-muted);
+      line-height: 1.45;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .kpi-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 26px;
+    }
+
+    .kpi-box .lbl {
+      font-family: var(--mono);
+      font-size: 17px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--cream-muted);
+      margin-bottom: 8px;
+    }
+
+    .kpi-box .num {
+      font-family: var(--serif);
+      font-size: 58px;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-box .sub {
+      font-size: 19px;
+      color: var(--cream-muted);
+      margin-top: 6px;
+      line-height: 1.35;
+    }
+
+    /* Chapter 4 */
+    .ch4-wrap {
+      max-width: 1480px;
+    }
+
+    .ch4-rule {
+      width: 120px;
+      height: 5px;
+      background: var(--amber);
+      margin-bottom: 38px;
+    }
+
+    .ch4-line {
+      font-family: var(--serif);
+      font-size: 74px;
+      line-height: 1.18;
+      margin: 0 0 26px;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .ch4-accent {
+      color: var(--amber);
+    }
+
+    .ch4-foot {
+      margin-top: 44px;
+      font-family: var(--mono);
+      font-size: 22px;
+      letter-spacing: 0.08em;
+      color: var(--cream-muted);
+      opacity: 0;
+    }
+
+    /* Bottom Progress Bar */
+    .progress-footer {
+      z-index: 5;
+    }
+
+    .chapter-dots {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 17px;
+      color: var(--cream-faint);
+      margin-bottom: 10px;
+    }
+
+    .chapter-dots span.active {
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(254, 245, 228, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--amber);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <header class="topbar">
+      <div class="brand">Matchmaking Lab · 8,378 Real Dates</div>
+      <div class="chapter-tag" id="timer-label">01 / 04 · THE PROBLEM   00:00 / 00:45</div>
+    </header>
+
+    <main class="scenes">
+      <!-- CHAPTER 1 -->
+      <section class="scene" id="scene-1">
+        <div class="ch1-title-wrap">
+          <p class="ch1-kicker">Columbia University Speed-Dating Experiment</p>
+          <h1 class="ch1-title">8,378 Real Dates.<br />Two Broken Assumptions.</h1>
+          <p class="ch1-sub">551 real people across 21 separate evenings. Here is what actually happened.</p>
+        </div>
+        <div class="ch1-questions">
+          <div class="q-card" id="q1-card">
+            <span class="q-num">QUESTION 01</span>
+            <h3>Do people actually date their checklist?</h3>
+            <p>Or does what they write on Day 1 fall apart the moment they sit across from someone?</p>
+          </div>
+          <div class="q-card" id="q2-card">
+            <span class="q-num">QUESTION 02</span>
+            <h3>Why do half of daters get zero matches?</h3>
+            <p>What happens when everyone crowds the exact same popular person at once?</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 2 -->
+      <section class="scene" id="scene-2">
+        <div class="ch2-layout">
+          <div>
+            <div class="ch2-head">
+              <h2 id="ch2-heading">Pre-Date Survey vs. Real "Yes" Votes</h2>
+            </div>
+            <div class="ch2-legend">
+              <span><span class="legend-dot" style="background: var(--grey)"></span>Pre-Date Survey (100 pts)</span>
+              <span><span class="legend-dot" style="background: var(--amber)"></span>Actual "Yes" Driver</span>
+            </div>
+            <div class="bars-wrap" id="ch2-bars"></div>
+          </div>
+
+          <div class="ch2-cards">
+            <div class="stat-tile" id="c2-tile-1">
+              <div class="big">26.6%</div>
+              <div class="title">Survey-to-Reality Match</div>
+              <p class="desc">Only 93 of 350 daters voted on the #1 trait they ranked first upfront.</p>
+            </div>
+            <div class="stat-tile" id="c2-tile-2">
+              <div class="big">50.0%</div>
+              <div class="title">Shared Vibe (26%) + Fun (24%)</div>
+              <p class="desc">Half of all positive decision weight came from live conversational chemistry.</p>
+            </div>
+            <div class="voice-callout" id="c2-voice">
+              In-person looks drove 48.3% because daters saw each other instantly, which is why <strong>conversation-first intros</strong> matter.
+            </div>
+            <div class="stat-tile" id="c2-tile-3">
+              <div class="big" style="color: var(--olive)">51.7%</div>
+              <div class="title">Hidden Mutual "Yes" Votes</div>
+              <p class="desc">600 of 1,160 hesitant "No" votes actually had a "Yes" waiting.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 3 -->
+      <section class="scene" id="scene-3">
+        <div class="ch3-layout">
+          <div class="ch3-graph-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="mode-pill" id="ch3-mode-pill">WINNER-TAKE-ALL (TOP-1 RUSH)</span>
+              <span class="ch3-subnote" id="ch3-subnote">Everyone crowds #1</span>
+            </div>
+            <svg id="ch3-svg" viewBox="0 0 880 580" style="width:100%; height:auto;">
+              <text x="150" y="34" text-anchor="middle" font-family="Roboto Flex, sans-serif" font-size="18" font-weight="700" fill="rgba(254,245,228,0.68)">SUITORS (ROOM)</text>
+              <text x="710" y="34" text-anchor="middle" font-family="Roboto Flex, sans-serif" font-size="18" font-weight="700" fill="rgba(254,245,228,0.68)">RECIPIENTS (ROOM)</text>
+              <g id="ch3-edges"></g>
+              <g id="ch3-nodes"></g>
+            </svg>
+          </div>
+
+          <div class="ch3-metrics">
+            <div class="ch3-head">
+              <h2 id="ch3-title">One-Sided Rush Starves Half the Room</h2>
+              <p id="ch3-desc">When everyone pitches their #1 favorite at once, surplus offers get wasted while mutual #2/#3 fits never meet.</p>
+            </div>
+
+            <div class="kpi-strip">
+              <div class="kpi-box">
+                <div class="lbl">Empty-Handed</div>
+                <div class="num" id="ch3-zero" style="color: var(--clay)">49.2%</div>
+                <div class="sub" id="ch3-zero-sub">271 of 551 get 0 matches</div>
+              </div>
+              <div class="kpi-box">
+                <div class="lbl">Regret Pairs</div>
+                <div class="num" id="ch3-regret" style="color: var(--clay)">1,367</div>
+                <div class="sub" id="ch3-regret-sub">Pairs who preferred each other</div>
+              </div>
+              <div class="kpi-box">
+                <div class="lbl">Real Mutual Couples</div>
+                <div class="num" id="ch3-mutual" style="color: var(--cream)">68</div>
+                <div class="sub">Confirmed Columbia couples</div>
+              </div>
+              <div class="kpi-box">
+                <div class="lbl">Match Yield Lift</div>
+                <div class="num" id="ch3-lift" style="color: var(--amber)">1.0×</div>
+                <div class="sub" id="ch3-lift-sub">Baseline Top-1 Rush</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 4 -->
+      <section class="scene" id="scene-4">
+        <div class="ch4-wrap">
+          <div class="ch4-rule"></div>
+          <p class="ch4-line" id="c4-l1">Checklists miss real chemistry.</p>
+          <p class="ch4-line" id="c4-l2">One-sided ranking creates droughts.</p>
+          <p class="ch4-line ch4-accent" id="c4-l3">Conversation-first discovery paired with two-sided market design fixes both.</p>
+          <p class="ch4-foot" id="c4-foot">MATCHMAKING LAB · EXPLORE ALL 8,378 REAL DATES BELOW</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="progress-footer">
+      <div class="chapter-dots">
+        <span id="dot-1">01 THE PROBLEM</span>
+        <span id="dot-2">02 BEHAVIORAL REGRESSION</span>
+        <span id="dot-3">03 GALE-SHAPLEY MATCHING</span>
+        <span id="dot-4">04 TAKEAWAY</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      let cfg = {
+        total: 45.0,
+        c1Start: 0.0,
+        c1End: 8.5,
+        c2Start: 8.5,
+        c2End: 21.5,
+        c3Start: 21.5,
+        c3End: 37.5,
+        c4Start: 37.5,
+        c4End: 45.0,
+      };
+
+      const traits = [
+        { name: "Physical Spark", survey: 22.5, actual: 48.3 },
+        { name: "Shared Vibe", survey: 11.8, actual: 26.0 },
+        { name: "Fun & Humor", survey: 17.5, actual: 24.0 },
+        { name: "Intelligence", survey: 20.2, actual: 1.7 },
+        { name: "Warmth", survey: 17.3, actual: 0.0 },
+        { name: "Ambition", survey: 10.8, actual: 0.0 },
+      ];
+
+      const barsEl = document.getElementById("ch2-bars");
+      barsEl.innerHTML = traits
+        .map(
+          (t, i) => `
+          <div class="bar-item">
+            <div class="bar-label">${t.name}</div>
+            <div class="bar-track"><div class="bar-fill" id="c2-fill-${i}"></div></div>
+            <div class="bar-val" id="c2-val-${i}">0.0%</div>
+          </div>`
+        )
+        .join("");
+
+      const leftY = [92, 182, 272, 362, 452, 542];
+      const rightY = [92, 182, 272, 362, 452, 542];
+      const edgesG = document.getElementById("ch3-edges");
+      const nodesG = document.getElementById("ch3-nodes");
+
+      const pairs = [
+        { li: 0, gRi: 0, sRi: 0, gWin: true },
+        { li: 1, gRi: 0, sRi: 2, gWin: false },
+        { li: 2, gRi: 0, sRi: 1, gWin: false },
+        { li: 3, gRi: 0, sRi: 3, gWin: false },
+        { li: 4, gRi: 1, sRi: 4, gWin: true },
+        { li: 5, gRi: 1, sRi: 5, gWin: false },
+      ];
+
+      function bezier(x1, y1, x2, y2) {
+        const cx = (x1 + x2) / 2;
+        return `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`;
+      }
+
+      const edgePaths = pairs.map(() => {
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("fill", "none");
+        path.setAttribute("stroke-linecap", "round");
+        edgesG.appendChild(path);
+        return path;
+      });
+
+      const leftCircles = leftY.map((y) => {
+        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        c.setAttribute("cx", "150");
+        c.setAttribute("cy", String(y));
+        c.setAttribute("r", "22");
+        c.setAttribute("stroke", "#161A17");
+        c.setAttribute("stroke-width", "4");
+        nodesG.appendChild(c);
+        return c;
+      });
+
+      const rightCircles = rightY.map((y, idx) => {
+        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        c.setAttribute("cx", "710");
+        c.setAttribute("cy", String(y));
+        c.setAttribute("r", idx === 0 ? "28" : "22");
+        c.setAttribute("stroke", "#161A17");
+        c.setAttribute("stroke-width", "4");
+        nodesG.appendChild(c);
+        return c;
+      });
+
+      const badgeText = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      badgeText.setAttribute("x", "750");
+      badgeText.setAttribute("y", "99");
+      badgeText.setAttribute("font-family", "Consolas, monospace");
+      badgeText.setAttribute("font-size", "19");
+      badgeText.setAttribute("font-weight", "700");
+      nodesG.appendChild(badgeText);
+
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const easeOut = (t) => 1 - Math.pow(1 - clamp01(t), 3);
+      const easeInOut = (t) => {
+        const x = clamp01(t);
+        return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      };
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const fmtTime = (s) => {
+        const whole = Math.max(0, Math.round(s));
+        return `${String(Math.floor(whole / 60)).padStart(2, "0")}:${String(whole % 60).padStart(2, "0")}`;
+      };
+
+      function renderAt(t) {
+        const sec = Math.max(0, Math.min(cfg.total, t));
+        document.getElementById("progress-fill").style.width = `${(sec / cfg.total) * 100}%`;
+
+        let ch = 1;
+        let chLabel = "01 / 04 · THE PROBLEM";
+        if (sec >= cfg.c4Start) { ch = 4; chLabel = "04 / 04 · TAKEAWAY"; }
+        else if (sec >= cfg.c3Start) { ch = 3; chLabel = "03 / 04 · MARKET DESIGN"; }
+        else if (sec >= cfg.c2Start) { ch = 2; chLabel = "02 / 04 · HUMAN PSYCHOLOGY"; }
+
+        document.getElementById("timer-label").textContent =
+          `${chLabel}   ${fmtTime(sec)} / ${fmtTime(cfg.total)}`;
+
+        for (let i = 1; i <= 4; i++) {
+          document.getElementById(`scene-${i}`).classList.toggle("is-visible", i === ch);
+          document.getElementById(`dot-${i}`).classList.toggle("active", i === ch);
+        }
+
+        // Chapter 1
+        const u1 = clamp01((sec - cfg.c1Start) / Math.max(0.1, cfg.c1End - cfg.c1Start));
+        const q1p = easeOut((u1 - 0.36) / 0.14);
+        const q2p = easeOut((u1 - 0.56) / 0.14);
+        const q1 = document.getElementById("q1-card");
+        const q2 = document.getElementById("q2-card");
+        q1.style.opacity = q1p;
+        q1.style.transform = `translateY(${(1 - q1p) * 22}px)`;
+        q2.style.opacity = q2p;
+        q2.style.transform = `translateY(${(1 - q2p) * 22}px)`;
+
+        // Chapter 2
+        const u2 = clamp01((sec - cfg.c2Start) / Math.max(0.1, cfg.c2End - cfg.c2Start));
+        const surveyGrow = easeOut((u2 - 0.02) / 0.14);
+        const morph = easeInOut((u2 - 0.22) / 0.18);
+        document.getElementById("ch2-heading").textContent =
+          morph < 0.35
+            ? "First, what daters said on their 100-point survey..."
+            : "Then, what actually drove their \"Yes\" votes";
+
+        traits.forEach((tr, i) => {
+          const val = lerp(tr.survey * surveyGrow, tr.actual, morph);
+          const pctW = (val / 52) * 100;
+          const fill = document.getElementById(`c2-fill-${i}`);
+          const valEl = document.getElementById(`c2-val-${i}`);
+          fill.style.width = `${pctW.toFixed(1)}%`;
+          fill.style.background =
+            morph < 0.25 ? "var(--grey)" : val > 20 ? "var(--amber)" : "rgba(234, 144, 16, 0.55)";
+          valEl.style.color =
+            morph < 0.25 ? "var(--cream-muted)" : val > 20 ? "var(--amber)" : "var(--cream-muted)";
+          valEl.textContent = `${val.toFixed(1)}%`;
+        });
+
+        const t1p = easeOut((u2 - 0.26) / 0.08);
+        const t2p = easeOut((u2 - 0.48) / 0.08);
+        const vp = easeOut((u2 - 0.54) / 0.08);
+        const t3p = easeOut((u2 - 0.72) / 0.09);
+        [
+          ["c2-tile-1", t1p],
+          ["c2-tile-2", t2p],
+          ["c2-tile-3", t3p],
+        ].forEach(([id, p]) => {
+          const el = document.getElementById(id);
+          el.style.opacity = p;
+          el.style.transform = `translateX(${(1 - p) * 22}px)`;
+        });
+        document.getElementById("c2-voice").style.opacity = vp;
+
+        // Chapter 3
+        const u3 = clamp01((sec - cfg.c3Start) / Math.max(0.1, cfg.c3End - cfg.c3Start));
+        const rushGrow = easeOut((u3 - 0.03) / 0.14);
+        const redirect = easeInOut((u3 - 0.38) / 0.22);
+        const isStable = redirect > 0.55;
+
+        const pill = document.getElementById("ch3-mode-pill");
+        if (!isStable) {
+          pill.textContent = "WINNER-TAKE-ALL (TOP-1 RUSH)";
+          pill.style.background = "var(--clay-soft)";
+          pill.style.color = "var(--clay)";
+          document.getElementById("ch3-subnote").textContent = "4x pile-up on #1";
+          document.getElementById("ch3-title").textContent = "One-Sided Rush Starves Half the Room";
+          document.getElementById("ch3-desc").textContent =
+            "Everyone pitches their #1 favorite at once. Surplus offers get wasted while mutual #2/#3 fits never meet.";
+        } else {
+          pill.textContent = "GALE-SHAPLEY STABLE MATCH";
+          pill.style.background = "var(--olive-soft)";
+          pill.style.color = "var(--olive)";
+          document.getElementById("ch3-subnote").textContent = "Balanced 1-to-1 slots";
+          document.getElementById("ch3-title").textContent = "Redirecting Offers Finds Mutual Couples";
+          document.getElementById("ch3-desc").textContent =
+            "Blocked offers flow smoothly to #2 and #3 mutual fits until zero regret pairs remain.";
+        }
+
+        pairs.forEach((p, idx) => {
+          const y1 = leftY[p.li];
+          const yTarget = lerp(rightY[p.gRi], rightY[p.sRi], redirect);
+          const xEnd = lerp(172, 686, rushGrow);
+          const yEnd = lerp(y1, yTarget, rushGrow);
+          edgePaths[idx].setAttribute("d", bezier(172, y1, xEnd, yEnd));
+
+          if (redirect < 0.15) {
+            if (p.gWin) {
+              edgePaths[idx].setAttribute("stroke", "#EA9010");
+              edgePaths[idx].setAttribute("stroke-width", "5");
+              edgePaths[idx].setAttribute("stroke-dasharray", "none");
+              edgePaths[idx].setAttribute("opacity", "0.95");
+            } else {
+              edgePaths[idx].setAttribute("stroke", "#E06D53");
+              edgePaths[idx].setAttribute("stroke-width", "3.2");
+              edgePaths[idx].setAttribute("stroke-dasharray", "9 7");
+              edgePaths[idx].setAttribute("opacity", "0.8");
+            }
+          } else if (redirect < 0.85) {
+            edgePaths[idx].setAttribute("stroke", p.gWin ? "#EA9010" : "#52B788");
+            edgePaths[idx].setAttribute("stroke-width", "4.5");
+            edgePaths[idx].setAttribute("stroke-dasharray", "none");
+            edgePaths[idx].setAttribute("opacity", "0.92");
+          } else {
+            edgePaths[idx].setAttribute("stroke", "#52B788");
+            edgePaths[idx].setAttribute("stroke-width", "5");
+            edgePaths[idx].setAttribute("stroke-dasharray", "none");
+            edgePaths[idx].setAttribute("opacity", "0.96");
+          }
+
+          const activeLeft = p.gWin || redirect > 0.6;
+          leftCircles[p.li].setAttribute("fill", activeLeft ? "#52B788" : "#4A524B");
+        });
+
+        rightCircles.forEach((c, rIdx) => {
+          const matchedInGreedy = rIdx <= 1;
+          const active = matchedInGreedy || redirect > 0.6;
+          c.setAttribute(
+            "fill",
+            redirect < 0.2
+              ? (rIdx === 0 ? "#E06D53" : rIdx === 1 ? "#EA9010" : "#4A524B")
+              : (active ? "#52B788" : "#4A524B")
+          );
+        });
+
+        badgeText.textContent = redirect < 0.35 ? "4.4x pile-up" : "1.0x slot";
+        badgeText.setAttribute("fill", redirect < 0.35 ? "#E06D53" : "#52B788");
+
+        const zeroVal = lerp(49.2, 2.7, redirect);
+        const regretVal = Math.round(lerp(1367, 0, redirect));
+        const mutualVal = Math.round(lerp(68, 117, redirect));
+        const liftPct = lerp(0, 72.1, redirect);
+
+        const zeroEl = document.getElementById("ch3-zero");
+        zeroEl.textContent = `${zeroVal.toFixed(1)}%`;
+        zeroEl.style.color = isStable ? "var(--olive)" : "var(--clay)";
+        document.getElementById("ch3-zero-sub").textContent = isStable
+          ? "15 of 551 (odd-room leftovers)"
+          : "271 of 551 get 0 matches";
+
+        const regEl = document.getElementById("ch3-regret");
+        regEl.textContent = regretVal.toLocaleString();
+        regEl.style.color = regretVal === 0 ? "var(--olive)" : "var(--clay)";
+        document.getElementById("ch3-regret-sub").textContent =
+          regretVal === 0 ? "Zero regret pairs left" : "Pairs who preferred each other";
+
+        const mutEl = document.getElementById("ch3-mutual");
+        mutEl.textContent = String(mutualVal);
+        mutEl.style.color = isStable ? "var(--olive)" : "var(--cream)";
+
+        const liftEl = document.getElementById("ch3-lift");
+        liftEl.textContent = isStable ? `+${liftPct.toFixed(1)}%` : "1.0×";
+        liftEl.style.color = isStable ? "var(--amber)" : "var(--cream-muted)";
+        document.getElementById("ch3-lift-sub").textContent = isStable
+          ? "More confirmed mutual couples"
+          : "Baseline Top-1 Rush";
+
+        // Chapter 4
+        const u4 = clamp01((sec - cfg.c4Start) / Math.max(0.1, cfg.c4End - cfg.c4Start));
+        [
+          ["c4-l1", easeOut((u4 - 0.04) / 0.14)],
+          ["c4-l2", easeOut((u4 - 0.24) / 0.14)],
+          ["c4-l3", easeOut((u4 - 0.44) / 0.16)],
+          ["c4-foot", easeOut((u4 - 0.66) / 0.14)],
+        ].forEach(([id, p]) => {
+          const el = document.getElementById(id);
+          el.style.opacity = p;
+          el.style.transform = `translateY(${(1 - p) * 20}px)`;
+        });
+      }
+
+      window.setTimelineConfig = function (newCfg) {
+        cfg = Object.assign({}, cfg, newCfg);
+      };
+      window.renderAt = renderAt;
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.has("t")) {
+        renderAt(parseFloat(params.get("t")) || 0);
+      } else if (params.has("manual")) {
+        renderAt(0);
+      } else {
+        let startMs = null;
+        function tick(now) {
+          if (!startMs) startMs = now;
+          const elapsed = (now - startMs) / 1000;
+          renderAt(elapsed);
+          if (elapsed < cfg.total + 0.2) requestAnimationFrame(tick);
+        }
+        document.fonts.ready.then(() => requestAnimationFrame(tick));
+      }
+    })();
+  </script>
+</body>
+</html>
